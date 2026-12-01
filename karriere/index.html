@@ -19,90 +19,185 @@
 /* ======================================================================
    KARRIERE – Stellenangebote der Schmez Tischlerei
    Farben und Schrift wie auf der Homepage und dem Küchen-Check.
-   >>> NEUE STELLE: einfach einen weiteren <article class="stelle"> kopieren <<<
    ====================================================================== */
 :root{
   --rot:#9B2321; --rot-dunkel:#7E1C1A; --rot-hell:#F3DEDC;
   --papier:#F7F3EC; --weiss:#FFFFFF; --tinte:#2B2420; --gedaempft:#5C4F45; --linie:#DED5C8;
+  --gold:#C8961E;
   --schrift:"Swis721 BT","Swiss 721 BT","Helvetica Neue",Helvetica,Arial,"Segoe UI",system-ui,sans-serif;
-  --radius:6px;
+  --radius:10px;
 }
 *,*::before,*::after{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
 html,body{ margin:0; }
 body{ font-family:var(--schrift); background:var(--papier); color:var(--tinte); line-height:1.55;
   -webkit-font-smoothing:antialiased; }
 a{ color:var(--rot); }
 img{ max-width:100%; height:auto; display:block; }
+.breite{ max-width:1100px; margin:0 auto; padding:0 20px; }
+h1,h2,h3{ line-height:1.12; margin:0 0 12px; }
+h2{ font-size:clamp(1.7rem,4.6vw,2.5rem); }
+h3{ font-size:1.15rem; }
+.vorzeile{ color:var(--rot); font-weight:700; letter-spacing:.14em; text-transform:uppercase; font-size:.8rem; margin:0 0 10px; }
+.unter{ color:var(--gedaempft); font-size:1.08rem; margin:0 0 26px; max-width:640px; }
+section{ padding:64px 0; }
 
-.kopf{ background:var(--weiss); border-bottom:1px solid var(--linie); }
-.kopf-inner{ max-width:1040px; margin:0 auto; padding:10px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
-.kopf img{ height:46px; width:auto; }
-.kopf a.tel{ font-weight:700; text-decoration:none; color:var(--tinte); white-space:nowrap; }
+/* ---------- Kopf ---------- */
+.kopf{ position:absolute; top:0; left:0; right:0; z-index:5; }
+.kopf .breite{ display:flex; align-items:center; justify-content:space-between; padding-top:14px; }
+.kopf img{ height:50px; width:auto; background:rgba(255,255,255,.92); border-radius:8px; padding:4px 8px; }
+.kopf a.tel{ font-weight:700; text-decoration:none; color:#fff; white-space:nowrap; background:rgba(0,0,0,.28);
+  padding:9px 14px; border-radius:30px; backdrop-filter:blur(4px); }
 
-main{ max-width:1040px; margin:0 auto; padding:28px 18px 48px; }
-h1,h2,h3{ line-height:1.15; margin:0 0 12px; }
-h1{ font-size:clamp(2rem,6vw,3.2rem); }
-h2{ font-size:clamp(1.45rem,4.5vw,2rem); }
-h3{ font-size:1.15rem; margin-top:26px; }
-.vorzeile{ color:var(--rot); font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:.8rem; margin:0 0 10px; }
-.unter{ color:var(--gedaempft); font-size:1.08rem; margin:0 0 22px; }
+/* ---------- Titelbild ---------- */
+.held{ position:relative; min-height:92vh; display:flex; align-items:flex-end; color:#fff; overflow:hidden; }
+.held > img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transform:scale(1.06);
+  animation:zoom 14s ease-out forwards; }
+@keyframes zoom{ to{ transform:scale(1); } }
+.held::after{ content:""; position:absolute; inset:0;
+  background:linear-gradient(180deg,rgba(20,14,12,.35) 0%,rgba(20,14,12,.15) 35%,rgba(20,14,12,.82) 100%); }
+.held .breite{ position:relative; z-index:2; padding-bottom:64px; padding-top:120px; width:100%; }
+.held .vorzeile{ color:#fff; background:var(--rot); display:inline-block; padding:6px 12px; border-radius:4px; }
+.held h1{ font-size:clamp(2.4rem,7.5vw,4.8rem); max-width:900px; margin:8px 0 16px; }
+.held h1 em{ font-style:normal; color:#F6C9C6; }
+.held p.lead{ font-size:clamp(1.05rem,2.4vw,1.3rem); max-width:640px; margin:0 0 26px; opacity:.95; }
+.chips{ display:flex; flex-wrap:wrap; gap:8px; margin:0 0 26px; padding:0; list-style:none; }
+.chips li{ background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.35); backdrop-filter:blur(6px);
+  font-weight:700; font-size:.92rem; padding:7px 14px; border-radius:30px; }
+.knoepfe{ display:flex; flex-wrap:wrap; gap:12px; }
+.runter{ position:absolute; left:50%; bottom:18px; z-index:2; transform:translateX(-50%); color:#fff; font-size:1.6rem;
+  text-decoration:none; animation:hops 2s infinite; opacity:.8; }
+@keyframes hops{ 0%,100%{ transform:translate(-50%,0);} 50%{ transform:translate(-50%,8px);} }
 
-/* Einstieg */
-.einstieg{ display:grid; gap:26px; align-items:center; margin-bottom:40px; }
-.einstieg img{ border-radius:var(--radius); aspect-ratio:4/3; object-fit:cover; width:100%; }
-
-/* Stelle */
-.stelle{ background:var(--weiss); border:1px solid var(--linie); border-radius:var(--radius); padding:26px 22px; margin-bottom:34px; }
-.eckdaten{ display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 4px; padding:0; list-style:none; }
-.eckdaten li{ background:var(--rot-hell); color:var(--rot-dunkel); font-weight:700; font-size:.9rem; padding:6px 12px; border-radius:20px; }
-.punkte{ list-style:none; padding:0; margin:10px 0 0; display:grid; gap:9px; }
-.punkte li{ padding-left:28px; position:relative; }
-.punkte li::before{ content:"\2713"; position:absolute; left:0; color:var(--rot); font-weight:700; }
-.gehalt{ margin-top:24px; padding:14px 16px; border-left:4px solid var(--rot); background:var(--papier); font-size:.95rem; }
-
-/* Chef-Zitat */
-.chef{ display:grid; gap:22px; align-items:center; margin:0 0 40px; }
-.chef img{ border-radius:50%; width:150px; height:150px; object-fit:cover; object-position:top; border:4px solid var(--weiss); box-shadow:0 6px 20px rgba(43,36,32,.15); }
-.chef blockquote{ margin:0; font-size:1.15rem; }
-.chef cite{ display:block; margin-top:10px; font-style:normal; color:var(--gedaempft); font-size:.95rem; }
-
-/* Knöpfe */
+/* ---------- Knöpfe ---------- */
 .btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; background:var(--rot); color:#fff; border:0;
-  border-radius:var(--radius); padding:16px 26px; font-weight:700; font-size:1.05rem; cursor:pointer; text-decoration:none; min-height:54px; font-family:inherit; }
-.btn:hover{ background:var(--rot-dunkel); }
-.btn:disabled{ opacity:.5; cursor:not-allowed; }
+  border-radius:40px; padding:16px 28px; font-weight:700; font-size:1.05rem; cursor:pointer; text-decoration:none; min-height:54px;
+  font-family:inherit; transition:transform .15s, background .15s, box-shadow .15s; box-shadow:0 8px 22px rgba(155,35,33,.35); }
+.btn:hover{ background:var(--rot-dunkel); transform:translateY(-2px); }
+.btn:disabled{ opacity:.5; cursor:not-allowed; transform:none; }
 .btn--breit{ width:100%; }
-.btn--wa{ background:#1F7A4D; } .btn--wa:hover{ background:#185F3C; }
-.knoepfe{ display:flex; flex-wrap:wrap; gap:10px; margin-top:22px; }
+.btn--wa{ background:#1F7A4D; box-shadow:0 8px 22px rgba(31,122,77,.3); } .btn--wa:hover{ background:#185F3C; }
+.btn--hell{ background:rgba(255,255,255,.95); color:var(--tinte); box-shadow:none; } .btn--hell:hover{ background:#fff; }
 
-/* Bewerbung */
-.bewerbung{ background:var(--weiss); border:1px solid var(--linie); border-radius:var(--radius); padding:26px 22px; }
+/* ---------- Zahlen-Leiste ---------- */
+.zahlen{ background:var(--rot); color:#fff; padding:34px 0; }
+.zahlen ul{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2,1fr); gap:22px; text-align:center; }
+.zahlen b{ display:block; font-size:clamp(1.9rem,5vw,2.7rem); line-height:1; margin-bottom:6px; }
+.zahlen span{ font-size:.92rem; opacity:.9; }
+
+/* ---------- Aufgaben / Profil ---------- */
+.zwei{ display:grid; gap:20px; }
+.karte{ background:var(--weiss); border-radius:var(--radius); padding:28px 24px; box-shadow:0 10px 30px rgba(43,36,32,.07);
+  border-top:5px solid var(--rot); }
+.karte h3{ font-size:1.3rem; display:flex; align-items:center; gap:10px; }
+.karte h3 .ico{ font-size:1.6rem; }
+.punkte{ list-style:none; padding:0; margin:14px 0 0; display:grid; gap:11px; }
+.punkte li{ padding-left:32px; position:relative; }
+.punkte li::before{ content:"\2713"; position:absolute; left:0; top:1px; width:22px; height:22px; border-radius:50%;
+  background:var(--rot-hell); color:var(--rot); font-weight:700; font-size:.8rem; display:flex; align-items:center; justify-content:center; }
+
+/* ---------- Galerie ---------- */
+.galerie{ display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:8px; }
+.galerie figure{ margin:0; position:relative; overflow:hidden; border-radius:var(--radius); }
+.galerie img{ width:100%; aspect-ratio:4/3; object-fit:cover; transition:transform .5s ease; }
+.galerie figure:hover img{ transform:scale(1.06); }
+.galerie figcaption{ position:absolute; left:10px; bottom:10px; background:rgba(255,255,255,.92); font-size:.82rem;
+  font-weight:700; padding:4px 10px; border-radius:20px; }
+
+/* ---------- Vorteile ---------- */
+.vorteile{ background:var(--weiss); }
+.raster{ display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); }
+.vorteil{ background:var(--papier); border-radius:var(--radius); padding:24px 22px; transition:transform .2s, box-shadow .2s; }
+.vorteil:hover{ transform:translateY(-4px); box-shadow:0 12px 26px rgba(43,36,32,.10); }
+.vorteil .ico{ width:52px; height:52px; border-radius:14px; background:var(--rot); color:#fff; font-size:1.6rem;
+  display:flex; align-items:center; justify-content:center; margin-bottom:14px; }
+.vorteil h3{ margin-bottom:6px; }
+.vorteil p{ margin:0; color:var(--gedaempft); font-size:.97rem; }
+.gehalt{ margin-top:26px; padding:18px 20px; border-radius:var(--radius); background:var(--rot-hell); font-size:1rem;
+  display:flex; gap:14px; align-items:flex-start; }
+.gehalt .ico{ font-size:1.5rem; line-height:1; }
+
+/* ---------- Team ---------- */
+.team{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.team figure{ margin:0; text-align:center; }
+.team img{ width:100%; aspect-ratio:1; object-fit:cover; object-position:top; border-radius:50%;
+  border:4px solid var(--weiss); box-shadow:0 6px 18px rgba(43,36,32,.12); }
+.team figcaption{ margin-top:8px; font-weight:700; font-size:.95rem; }
+.team .neu img{ display:none; }
+.team .neu .platz{ width:100%; aspect-ratio:1; border-radius:50%; border:3px dashed var(--rot); background:var(--rot-hell);
+  display:flex; align-items:center; justify-content:center; font-size:2.4rem; color:var(--rot); font-weight:700; }
+.team .neu figcaption{ color:var(--rot); }
+
+/* ---------- Chef ---------- */
+.chef{ background:var(--tinte); color:#fff; }
+.chef .breite{ display:grid; gap:26px; align-items:center; }
+.chef img{ border-radius:50%; width:170px; height:170px; object-fit:cover; object-position:top; border:5px solid var(--rot); }
+.chef blockquote{ margin:0; font-size:clamp(1.25rem,3vw,1.7rem); line-height:1.35; }
+.chef blockquote::before{ content:"„"; display:block; font-size:4rem; line-height:.4; color:var(--rot); margin-bottom:10px; }
+.chef cite{ display:block; margin-top:14px; font-style:normal; opacity:.75; font-size:.98rem; }
+
+/* ---------- Ablauf ---------- */
+.schritte{ list-style:none; padding:0; margin:0; display:grid; gap:14px; counter-reset:s; }
+.schritte li{ background:var(--weiss); border-radius:var(--radius); padding:22px 22px 22px 80px; position:relative;
+  box-shadow:0 6px 20px rgba(43,36,32,.06); }
+.schritte li::before{ counter-increment:s; content:counter(s); position:absolute; left:22px; top:20px; width:42px; height:42px;
+  border-radius:50%; background:var(--rot); color:#fff; font-weight:700; font-size:1.2rem; display:flex; align-items:center; justify-content:center; }
+.schritte b{ display:block; font-size:1.08rem; margin-bottom:2px; }
+.schritte span{ color:var(--gedaempft); }
+
+/* ---------- Bewerbung ---------- */
+.bewerbung{ background:var(--weiss); border-radius:var(--radius); padding:30px 22px; box-shadow:0 16px 40px rgba(43,36,32,.10);
+  border-top:6px solid var(--rot); }
 .feld{ margin-bottom:16px; }
 .feld label{ display:block; font-weight:700; margin-bottom:6px; }
 .feld .hinweis{ font-weight:400; color:var(--gedaempft); }
-.feld input,.feld textarea{ width:100%; padding:14px; border:1px solid var(--linie); border-radius:var(--radius);
-  background:var(--weiss); font:inherit; color:var(--tinte); }
+.feld input,.feld textarea{ width:100%; padding:14px; border:1px solid var(--linie); border-radius:8px;
+  background:var(--papier); font:inherit; color:var(--tinte); }
 .feld textarea{ min-height:110px; }
-.feld input:focus,.feld textarea:focus{ outline:3px solid var(--rot-hell); border-color:var(--rot); }
+.feld input:focus,.feld textarea:focus{ outline:3px solid var(--rot-hell); border-color:var(--rot); background:#fff; }
 .feld.ist-fehler input{ border-color:var(--rot); background:#FFF7F6; }
 .feld .fehler{ display:none; color:var(--rot); font-size:.9rem; margin:6px 0 0; }
 .feld.ist-fehler .fehler{ display:block; }
 .honig{ position:absolute; left:-9999px; }
 .klein{ font-size:.85rem; color:var(--gedaempft); }
-.status{ display:none; margin-top:14px; padding:12px 14px; border-radius:var(--radius); background:var(--rot-hell); }
+.status{ display:none; margin-top:14px; padding:12px 14px; border-radius:8px; background:var(--rot-hell); }
 .status.sichtbar{ display:block; }
-.danke{ display:none; }
+.danke{ display:none; text-align:center; padding:20px 0; }
 .danke.sichtbar{ display:block; }
+.danke .gross{ font-size:3.4rem; }
 
-footer{ text-align:center; font-size:.85rem; color:var(--gedaempft); padding:18px; border-top:1px solid var(--linie); background:var(--weiss); }
+footer{ text-align:center; font-size:.85rem; color:var(--gedaempft); padding:22px 18px 90px; border-top:1px solid var(--linie); background:var(--weiss); }
 footer a{ color:var(--gedaempft); }
 
+/* ---------- Daumenleiste am Handy ---------- */
+.daumen{ position:fixed; left:0; right:0; bottom:0; z-index:20; display:flex; gap:8px; padding:10px 12px;
+  background:rgba(255,255,255,.96); border-top:1px solid var(--linie); box-shadow:0 -6px 20px rgba(0,0,0,.08);
+  transform:translateY(110%); transition:transform .3s; }
+.daumen.sichtbar{ transform:none; }
+.daumen .btn{ flex:1; padding:12px 14px; min-height:48px; font-size:1rem; box-shadow:none; }
+
+/* ---------- Einblenden beim Scrollen ---------- */
+.rein{ opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; }
+.rein.da{ opacity:1; transform:none; }
+
 @media (min-width:760px){
-  .einstieg{ grid-template-columns:1.1fr 1fr; gap:40px; }
-  .spalten{ display:grid; grid-template-columns:1fr 1fr; gap:0 40px; }
-  .chef{ grid-template-columns:170px 1fr; gap:30px; }
+  section{ padding:90px 0; }
+  .zahlen ul{ grid-template-columns:repeat(4,1fr); }
+  .zwei{ grid-template-columns:1fr 1fr; gap:24px; }
+  .karte{ padding:36px 34px; }
+  .galerie{ grid-template-columns:repeat(4,1fr); }
+  .team{ grid-template-columns:repeat(7,1fr); gap:16px; }
+  .chef .breite{ grid-template-columns:200px 1fr; gap:44px; }
+  .chef img{ width:200px; height:200px; }
+  .schritte{ grid-template-columns:repeat(3,1fr); }
   .formular-raster{ display:grid; grid-template-columns:1fr 1fr; gap:0 18px; }
-  .stelle,.bewerbung{ padding:34px 36px; }
+  .bewerbung{ padding:44px 48px; }
+  .daumen{ display:none; }
+  footer{ padding-bottom:22px; }
+}
+@media (prefers-reduced-motion:reduce){
+  *{ animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+  .rein{ opacity:1; transform:none; }
 }
 </style>
 <!-- Stellenanzeige für Google Jobs. >>> Bei Änderungen der Stelle hier mit anpassen <<< -->
@@ -131,7 +226,7 @@ footer a{ color:var(--gedaempft); }
       "@type": "PostalAddress",
       "streetAddress": "Gosauseestraße 57",
       "addressLocality": "Gosau",
-      "postalCode": "4824",
+      "postalCode": "4825",
       "addressRegion": "Oberösterreich",
       "addressCountry": "AT"
     }
@@ -142,7 +237,7 @@ footer a{ color:var(--gedaempft); }
 <body>
 
 <header class="kopf">
-  <div class="kopf-inner">
+  <div class="breite">
     <a href="../"><img src="../bilder/logo-schmez-klein.png" alt="Schmez Tischlerei – zur Startseite" width="320" height="208"></a>
     <a class="tel" href="tel:+43613620022">📞 06136 200 22</a>
   </div>
@@ -150,134 +245,222 @@ footer a{ color:var(--gedaempft); }
 
 <main>
 
-  <section class="einstieg">
-    <div>
-      <p class="vorzeile">Karriere bei Schmez</p>
-      <h1>Du liebst schöne Küchen? Dann komm zu uns.</h1>
-      <p class="unter">Wir sind ein kleines, starkes Team aus Gosau und planen hochwertige Küchen fürs ganze
-        Salzkammergut. Ab Frühling 2027 eröffnen wir unser eigenes Küchenstudio – und dafür suchen wir dich.</p>
-      <a class="btn" href="#bewerben">Jetzt bewerben →</a>
+  <!-- ================= 1 · TITELBILD ================= -->
+  <section class="held" style="padding:0">
+    <img src="../bilder/kueche-gosau-insel.jpg" alt="" width="1600" height="1200">
+    <div class="breite">
+      <p class="vorzeile">Wir suchen Verstärkung</p>
+      <h1>Küchenverkäufer <em>(m/w/d)</em><br>mit Herz für schöne Küchen</h1>
+      <p class="lead">Ab Frühling 2027 eröffnen wir unser eigenes Küchenstudio in Gosau.
+        Du machst daraus den Ort, an dem Traumküchen entstehen.</p>
+      <ul class="chips">
+        <li>📍 Gosau</li>
+        <li>⏱️ Vollzeit</li>
+        <li>📅 Ab Frühling 2027</li>
+        <li>💶 Überzahlung möglich</li>
+      </ul>
+      <div class="knoepfe">
+        <a class="btn" href="#bewerben">Jetzt in 2 Minuten bewerben →</a>
+        <a class="btn btn--hell" href="#stelle">Mehr zur Stelle</a>
+      </div>
     </div>
-    <img src="../bilder/klein/bilder_kueche-gosau-insel.jpg" width="800" height="600"
-         alt="Moderne Küche mit Kochinsel, geplant und montiert von der Schmez Tischlerei">
+    <a class="runter" href="#zahlen" aria-label="Weiter nach unten">↓</a>
   </section>
 
-  <!-- ==================================================================
-       STELLE 1 · KÜCHENVERKÄUFER:IN
-       >>> TEXTE, GEHALT UND STUNDEN HIER ÄNDERN <<<
-       ================================================================== -->
-  <article class="stelle" id="kuechenverkaeufer">
-    <p class="vorzeile">Offene Stelle</p>
-    <h2>Küchenverkäufer (m/w/d)</h2>
-    <ul class="eckdaten">
-      <li>📍 Gosau</li>
-      <li>⏱️ Vollzeit</li>
-      <li>📅 Ab Frühling 2027</li>
-    </ul>
+  <!-- ================= 2 · ZAHLEN ================= -->
+  <div class="zahlen" id="zahlen">
+    <div class="breite">
+      <ul>
+        <li><b>68×</b><span>5 Sterne auf ProvenExpert</span></li>
+        <li><b>10 Jahre</b><span>Garantie auf unsere Küchen</span></li>
+        <li><b>1</b><span>neues Küchenstudio in Gosau</span></li>
+        <li><b>0</b><span>Pendeln in die Stadt</span></li>
+      </ul>
+    </div>
+  </div>
 
-    <div class="spalten">
-      <div>
-        <h3>Das machst du bei uns</h3>
-        <ul class="punkte">
-          <li>Du berätst unsere Kunden persönlich – im Küchenstudio in Gosau und direkt bei ihnen zu Hause</li>
-          <li>Du nimmst Maß, planst Küchen am Computer und erstellst Angebote</li>
-          <li>Du findest heraus, was sich jemand wirklich wünscht – und setzt es zu 110 % um</li>
-          <li>Du stimmst dich mit unseren Montagepartien und den anderen Handwerkern ab</li>
-          <li>Du begleitest deine Kunden vom ersten Gespräch bis zur fertigen Küche</li>
-        </ul>
+  <!-- ================= 3 · STELLE ================= -->
+  <section id="stelle">
+    <div class="breite">
+      <div class="rein">
+        <p class="vorzeile">Die Stelle</p>
+        <h2>Beraten. Planen. Begeistern.</h2>
+        <p class="unter">Du bist der erste Ansprechpartner für unsere Kunden – und begleitest sie vom ersten
+          Kaffee im Studio bis zur fertigen Küche.</p>
       </div>
-      <div>
-        <h3>Das bringst du mit</h3>
-        <ul class="punkte">
-          <li>Erfahrung im Küchen- oder Möbelverkauf – oder eine Tischler-Ausbildung und Lust auf Verkauf</li>
-          <li>Freude am Umgang mit Menschen und ein Gespür für schöne Räume</li>
-          <li>Planungsprogramm-Kenntnisse (z. B. Carat) sind ein Plus – einschulen tun wir dich sowieso</li>
-          <li>Selbstständige, genaue Arbeitsweise</li>
-          <li>Führerschein B</li>
-        </ul>
+      <div class="zwei">
+        <div class="karte rein">
+          <h3><span class="ico">🧑‍🍳</span> Das machst du bei uns</h3>
+          <ul class="punkte">
+            <li>Du berätst unsere Kunden persönlich – im Küchenstudio und direkt bei ihnen zu Hause</li>
+            <li>Du nimmst Maß, planst Küchen am Computer und erstellst Angebote</li>
+            <li>Du findest heraus, was sich jemand wirklich wünscht – und setzt es zu 110 % um</li>
+            <li>Du stimmst dich mit unseren Montagepartien und den anderen Handwerkern ab</li>
+            <li>Du begleitest deine Kunden vom ersten Gespräch bis zur fertigen Küche</li>
+          </ul>
+        </div>
+        <div class="karte rein">
+          <h3><span class="ico">🎯</span> Das bringst du mit</h3>
+          <ul class="punkte">
+            <li>Erfahrung im Küchen- oder Möbelverkauf – oder eine Tischler-Ausbildung und Lust auf Verkauf</li>
+            <li>Freude am Umgang mit Menschen und ein Gespür für schöne Räume</li>
+            <li>Planungsprogramm-Kenntnisse (z. B. Carat) sind ein Plus – einschulen tun wir dich sowieso</li>
+            <li>Selbstständige, genaue Arbeitsweise</li>
+            <li>Führerschein B</li>
+          </ul>
+        </div>
       </div>
     </div>
+  </section>
 
-    <h3>Darauf kannst du dich freuen</h3>
-    <ul class="punkte">
-      <li>Ein neues, modernes Küchenstudio in Gosau – ab Frühling 2027</li>
-      <li>Hochwertige Küchen von Marken wie Häcker und Dan – keine Billigware</li>
-      <li>Ein kleines Team, kurze Wege und ein Chef, der da ist, wenn's brennt</li>
-      <li>Kunden, die Qualität schätzen – 68 Bewertungen mit 5 Sternen auf ProvenExpert</li>
-      <li>Ein sicherer Arbeitsplatz in der Region statt Pendeln in die Stadt</li>
-    </ul>
-
-    <!-- >>> GEHALT: In Österreich muss in jeder Stellenanzeige das
-         Mindestgehalt laut Kollektivvertrag stehen (Gleichbehandlungsgesetz).
-         Betrag hier eintragen. <<< -->
-    <p class="gehalt"><b>Gehalt:</b> lt. KV mind. € 2.528,04 brutto/Monat (Vollzeit),
-      Bereitschaft zur Überzahlung je nach Qualifikation und Erfahrung.</p>
-
-    <div class="knoepfe">
-      <a class="btn" href="#bewerben">Jetzt bewerben</a>
-      <a class="btn btn--wa" href="https://wa.me/436802424007?text=Hallo%20Martin%2C%20ich%20interessiere%20mich%20f%C3%BCr%20die%20Stelle%20als%20K%C3%BCchenverk%C3%A4ufer." target="_blank" rel="noopener">Frag per WhatsApp</a>
+  <!-- ================= 4 · GALERIE ================= -->
+  <section style="padding-top:0">
+    <div class="breite">
+      <div class="rein">
+        <p class="vorzeile">Deine Projekte</p>
+        <h2>Solche Küchen planst du bei uns</h2>
+        <p class="unter">Hochwertig, individuell, fürs ganze Salzkammergut – keine Küchen von der Stange.</p>
+      </div>
+      <div class="galerie rein">
+        <figure><img src="../bilder/klein/bilder_kueche-gosau-altholz.jpg" alt="Küche mit Altholz in Gosau" width="800" height="600" loading="lazy"><figcaption>Gosau</figcaption></figure>
+        <figure><img src="../bilder/klein/bilder_kueche-badischl-landhaus.jpg" alt="Landhausküche in Bad Ischl" width="800" height="600" loading="lazy"><figcaption>Bad Ischl</figcaption></figure>
+        <figure><img src="../bilder/klein/bilder_kueche-abtenau.jpg" alt="Moderne Küche in Abtenau" width="800" height="600" loading="lazy"><figcaption>Abtenau</figcaption></figure>
+        <figure><img src="../bilder/klein/bilder_kueche-gosau-salbei.jpg" alt="Küche in Salbeigrün in Gosau" width="800" height="600" loading="lazy"><figcaption>Gosau</figcaption></figure>
+      </div>
     </div>
-  </article>
+  </section>
 
+  <!-- ================= 5 · VORTEILE ================= -->
+  <section class="vorteile">
+    <div class="breite">
+      <div class="rein">
+        <p class="vorzeile">Deine Vorteile</p>
+        <h2>Darauf kannst du dich freuen</h2>
+      </div>
+      <div class="raster">
+        <div class="vorteil rein"><div class="ico">🏡</div><h3>Neues Küchenstudio</h3>
+          <p>Ein modernes Küchenstudio in Gosau – ab Frühling 2027. Und du gestaltest es von Anfang an mit.</p></div>
+        <div class="vorteil rein"><div class="ico">⭐</div><h3>Top-Marken</h3>
+          <p>Hochwertige Küchen von Häcker und Dan – keine Billigware, sondern Qualität, hinter der du stehen kannst.</p></div>
+        <div class="vorteil rein"><div class="ico">🤝</div><h3>Kleines Team</h3>
+          <p>Kurze Wege, schnelle Entscheidungen und ein Chef, der da ist, wenn's brennt.</p></div>
+        <div class="vorteil rein"><div class="ico">💬</div><h3>Zufriedene Kunden</h3>
+          <p>Kunden, die Qualität schätzen – 68 Bewertungen mit 5 Sternen sprechen für sich.</p></div>
+        <div class="vorteil rein"><div class="ico">🏔️</div><h3>Arbeiten, wo andere urlauben</h3>
+          <p>Ein sicherer Arbeitsplatz im Salzkammergut statt jeden Tag Pendeln in die Stadt.</p></div>
+        <div class="vorteil rein"><div class="ico">📚</div><h3>Einschulung</h3>
+          <p>Du musst nicht alles schon können – wir zeigen dir, wie wir planen und arbeiten.</p></div>
+      </div>
+      <!-- >>> GEHALT: Mindestgehalt laut KV muss angegeben werden (Gleichbehandlungsgesetz).
+           Jedes Jahr ab Jänner auf den neuen KV-Betrag anpassen. <<< -->
+      <p class="gehalt rein"><span class="ico">💶</span><span><b>Gehalt:</b> lt. KV mind. € 2.528,04 brutto/Monat (Vollzeit),
+        Bereitschaft zur Überzahlung je nach Qualifikation und Erfahrung.</span></p>
+    </div>
+  </section>
+
+  <!-- ================= 6 · TEAM ================= -->
+  <section>
+    <div class="breite">
+      <div class="rein">
+        <p class="vorzeile">Dein neues Team</p>
+        <h2>Wer dich bei uns erwartet</h2>
+        <p class="unter">Ein eingespieltes Team aus Gosau – und ein Platz ist noch frei.</p>
+      </div>
+      <div class="team rein">
+        <figure><img src="../bilder/team/martin.jpg" alt="Martin" width="800" height="1000" loading="lazy"><figcaption>Martin</figcaption></figure>
+        <figure><img src="../bilder/team/andi.jpg" alt="Andreas" width="800" height="1000" loading="lazy"><figcaption>Andreas</figcaption></figure>
+        <figure><img src="../bilder/team/martina.jpg" alt="Martina" width="800" height="1000" loading="lazy"><figcaption>Martina</figcaption></figure>
+        <figure><img src="../bilder/team/daniel.jpg" alt="Daniel" width="800" height="1000" loading="lazy"><figcaption>Daniel</figcaption></figure>
+        <figure><img src="../bilder/team/kevin.jpg" alt="Kevin" width="800" height="1000" loading="lazy"><figcaption>Kevin</figcaption></figure>
+        <figure><img src="../bilder/team/klaus.jpg" alt="Klaus" width="800" height="1000" loading="lazy"><figcaption>Klaus</figcaption></figure>
+        <figure class="neu"><a href="#bewerben" style="text-decoration:none"><div class="platz">?</div></a><figcaption>Du?</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 7 · CHEF ================= -->
   <section class="chef">
-    <img src="../bilder/team/martin.jpg" alt="Martin Schwaighofer, Tischlermeister und Geschäftsführer" width="800" height="1000" loading="lazy">
-    <div>
-      <blockquote>„Bei uns zählt nicht der perfekte Lebenslauf, sondern dass du mit Herz bei der Sache bist.
-        Ruf mich einfach an oder schreib mir – wir trinken einen Kaffee und reden.“</blockquote>
-      <cite>Martin Schwaighofer, Tischlermeister und Geschäftsführer</cite>
+    <div class="breite rein">
+      <img src="../bilder/team/martin.jpg" alt="Martin Schwaighofer, Tischlermeister und Geschäftsführer" width="800" height="1000" loading="lazy">
+      <div>
+        <blockquote>Bei uns zählt nicht der perfekte Lebenslauf, sondern dass du mit Herz bei der Sache bist.
+          Ruf mich einfach an oder schreib mir – wir trinken einen Kaffee und reden.“</blockquote>
+        <cite>Martin Schwaighofer, Tischlermeister und Geschäftsführer</cite>
+        <div class="knoepfe" style="margin-top:22px">
+          <a class="btn" href="tel:+436802424007">📞 Martin anrufen</a>
+          <a class="btn btn--wa" href="https://wa.me/436802424007?text=Hallo%20Martin%2C%20ich%20interessiere%20mich%20f%C3%BCr%20die%20Stelle%20als%20K%C3%BCchenverk%C3%A4ufer." target="_blank" rel="noopener">WhatsApp schreiben</a>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- ==================================================================
-       KURZBEWERBUNG – geht über FormSubmit an office@schmez.at
-       (gleicher Dienst wie der Küchen-Check, ist schon aktiviert)
-       ================================================================== -->
-  <section class="bewerbung" id="bewerben">
-    <form id="formular" novalidate>
-      <p class="vorzeile">Bewerbung in 2 Minuten</p>
-      <h2>Erzähl uns kurz von dir</h2>
-      <p class="unter">Kein Anschreiben nötig. Lebenslauf kannst du später nachreichen – wir melden uns
-        innerhalb von 2 Werktagen bei dir.</p>
+  <!-- ================= 8 · ABLAUF ================= -->
+  <section>
+    <div class="breite">
+      <div class="rein">
+        <p class="vorzeile">So einfach geht's</p>
+        <h2>In 3 Schritten zu uns</h2>
+      </div>
+      <ol class="schritte">
+        <li class="rein"><b>Kurz bewerben</b><span>Formular ausfüllen – dauert 2 Minuten, kein Anschreiben nötig.</span></li>
+        <li class="rein"><b>Wir rufen dich an</b><span>Innerhalb von 2 Werktagen melden wir uns persönlich bei dir.</span></li>
+        <li class="rein"><b>Auf einen Kaffee</b><span>Du lernst uns kennen, schaust dir alles an – und wir reden ganz entspannt.</span></li>
+      </ol>
+    </div>
+  </section>
 
-      <div class="formular-raster">
-        <div class="feld">
-          <label for="b-name">Dein Name</label>
-          <input id="b-name" name="Name" type="text" autocomplete="name" required>
-          <p class="fehler">Bitte trag deinen Namen ein.</p>
-        </div>
-        <div class="feld">
-          <label for="b-tel">Telefonnummer</label>
-          <input id="b-tel" name="Telefon" type="tel" autocomplete="tel" inputmode="tel" required placeholder="z. B. 0664 …">
-          <p class="fehler">Bitte trag eine Telefonnummer ein, damit wir dich erreichen.</p>
-        </div>
-        <div class="feld">
-          <label for="b-mail">E-Mail <span class="hinweis">– optional</span></label>
-          <input id="b-mail" name="E-Mail" type="email" autocomplete="email">
-        </div>
-        <div class="feld">
-          <label for="b-ort">Wohnort <span class="hinweis">– optional</span></label>
-          <input id="b-ort" name="Wohnort" type="text" autocomplete="address-level2">
+  <!-- ================= 9 · KURZBEWERBUNG ================= -->
+  <!-- geht über FormSubmit an office@schmez.at (wie der Küchen-Check) -->
+  <section id="bewerben" style="padding-top:0">
+    <div class="breite">
+      <div class="bewerbung rein">
+        <form id="formular" novalidate>
+          <p class="vorzeile">Bewerbung in 2 Minuten</p>
+          <h2>Erzähl uns kurz von dir</h2>
+          <p class="unter">Kein Anschreiben nötig. Lebenslauf kannst du später nachreichen.</p>
+
+          <div class="formular-raster">
+            <div class="feld">
+              <label for="b-name">Dein Name</label>
+              <input id="b-name" name="Name" type="text" autocomplete="name" required>
+              <p class="fehler">Bitte trag deinen Namen ein.</p>
+            </div>
+            <div class="feld">
+              <label for="b-tel">Telefonnummer</label>
+              <input id="b-tel" name="Telefon" type="tel" autocomplete="tel" inputmode="tel" required placeholder="z. B. 0664 …">
+              <p class="fehler">Bitte trag eine Telefonnummer ein, damit wir dich erreichen.</p>
+            </div>
+            <div class="feld">
+              <label for="b-mail">E-Mail <span class="hinweis">– optional</span></label>
+              <input id="b-mail" name="E-Mail" type="email" autocomplete="email">
+            </div>
+            <div class="feld">
+              <label for="b-ort">Wohnort <span class="hinweis">– optional</span></label>
+              <input id="b-ort" name="Wohnort" type="text" autocomplete="address-level2">
+            </div>
+          </div>
+          <div class="feld">
+            <label for="b-text">Was machst du derzeit beruflich? <span class="hinweis">– ein, zwei Sätze reichen</span></label>
+            <textarea id="b-text" name="Über mich" placeholder="z. B.: Ich arbeite seit 5 Jahren im Möbelhaus in Salzburg und plane gern Küchen."></textarea>
+          </div>
+          <input class="honig" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn btn--breit" type="submit" id="senden">Bewerbung abschicken →</button>
+          <p class="status" id="status" role="status" aria-live="polite"></p>
+          <p class="klein">Lieber ganz klassisch? Schick deine Unterlagen an
+            <a href="mailto:office@schmez.at?subject=Bewerbung%20K%C3%BCchenverk%C3%A4ufer">office@schmez.at</a>.
+            Deine Angaben verwenden wir nur für deine Bewerbung. Der Versand läuft über den Formulardienst
+            FormSubmit. Mehr dazu im <a href="../#datenschutz">Datenschutz</a>.</p>
+        </form>
+
+        <div class="danke" id="danke" tabindex="-1">
+          <div class="gross">🎉</div>
+          <p class="vorzeile">Danke!</p>
+          <h2>Deine Bewerbung ist bei uns angekommen.</h2>
+          <p class="unter" style="margin-left:auto;margin-right:auto">Ich schau sie mir persönlich an und melde mich innerhalb von 2 Werktagen bei dir.
+            <br>– Martin Schwaighofer</p>
+          <p><a href="../#arbeiten">Inzwischen unsere Küchen anschauen →</a></p>
         </div>
       </div>
-      <div class="feld">
-        <label for="b-text">Was machst du derzeit beruflich? <span class="hinweis">– ein, zwei Sätze reichen</span></label>
-        <textarea id="b-text" name="Über mich" placeholder="z. B.: Ich arbeite seit 5 Jahren im Möbelhaus in Salzburg und plane gern Küchen."></textarea>
-      </div>
-      <input class="honig" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="btn btn--breit" type="submit" id="senden">Bewerbung abschicken</button>
-      <p class="status" id="status" role="status" aria-live="polite"></p>
-      <p class="klein">Lieber ganz klassisch? Schick deine Unterlagen an
-        <a href="mailto:office@schmez.at?subject=Bewerbung%20K%C3%BCchenverk%C3%A4ufer">office@schmez.at</a>.
-        Deine Angaben verwenden wir nur für deine Bewerbung. Der Versand läuft über den Formulardienst
-        FormSubmit. Mehr dazu im <a href="../#datenschutz">Datenschutz</a>.</p>
-    </form>
-
-    <div class="danke" id="danke" tabindex="-1">
-      <p class="vorzeile">Danke!</p>
-      <h2>Deine Bewerbung ist bei uns angekommen.</h2>
-      <p class="unter">Ich schau sie mir persönlich an und melde mich innerhalb von 2 Werktagen bei dir.
-        <br>– Martin Schwaighofer</p>
-      <p><a href="../#arbeiten">Inzwischen unsere Küchen anschauen →</a></p>
     </div>
   </section>
 
@@ -289,10 +472,36 @@ footer a{ color:var(--gedaempft); }
   <a href="../#impressum">Impressum</a> · <a href="../#datenschutz">Datenschutz</a>
 </footer>
 
+<!-- Feste Leiste am Handy – erscheint nach dem Titelbild -->
+<div class="daumen" id="daumen">
+  <a class="btn btn--wa" href="https://wa.me/436802424007?text=Hallo%20Martin%2C%20ich%20interessiere%20mich%20f%C3%BCr%20die%20Stelle%20als%20K%C3%BCchenverk%C3%A4ufer." target="_blank" rel="noopener">WhatsApp</a>
+  <a class="btn" href="#bewerben">Jetzt bewerben</a>
+</div>
+
 <script>
 /* >>> HIER EMPFÄNGER-ADRESSE ÄNDERN <<< */
 var EMPFAENGER = "office@schmez.at";
 
+/* Einblenden beim Scrollen + Handy-Leiste */
+(function () {
+  var teile = document.querySelectorAll(".rein");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (e) {
+      e.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("da"); io.unobserve(x.target); } });
+    }, { threshold: 0.12 });
+    teile.forEach(function (t) { io.observe(t); });
+  } else { teile.forEach(function (t) { t.classList.add("da"); }); }
+
+  var daumen = document.getElementById("daumen"), held = document.querySelector(".held"), form = document.getElementById("bewerben");
+  function pruefe() {
+    var r = held.getBoundingClientRect(), f = form.getBoundingClientRect();
+    var imFormular = f.top < window.innerHeight && f.bottom > 0;
+    daumen.classList.toggle("sichtbar", r.bottom < 0 && !imFormular);
+  }
+  window.addEventListener("scroll", pruefe, { passive: true }); pruefe();
+})();
+
+/* Bewerbung absenden */
 (function () {
   var form = document.getElementById("formular");
   form.addEventListener("submit", function (e) {
@@ -331,7 +540,7 @@ var EMPFAENGER = "office@schmez.at";
       var d = document.getElementById("danke"); d.classList.add("sichtbar"); d.focus();
     })
     .catch(function () {
-      knopf.disabled = false; knopf.textContent = "Bewerbung abschicken";
+      knopf.disabled = false; knopf.textContent = "Bewerbung abschicken →";
       var text = "Bewerbung Küchenverkäufer\n" +
         ["Name", "Telefon", "E-Mail", "Wohnort", "Über mich"].map(function (k) { return k + ": " + daten[k]; }).join("\n");
       var wa = "https://wa.me/436802424007?text=" + encodeURIComponent(text);
