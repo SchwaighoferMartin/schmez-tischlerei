@@ -318,6 +318,7 @@ blockquote.stimme{
   border-radius:var(--radius); padding:24px;
 }
 blockquote.stimme p{ font-size:1.02rem; margin:0 0 14px; }
+.pe-siegel{ display:flex; justify-content:center; margin:34px 0 8px; min-height:60px; }
 blockquote.stimme footer{ font-size:.9rem; color:var(--gedaempft); font-weight:600; }
 .auszeichnung{
   margin-top:26px; padding:20px 22px; background:var(--papier-2);
@@ -704,7 +705,7 @@ body.lb-aktiv{ overflow:hidden; }
       <!-- Bewertungszahlen von ProvenExpert -->
       <p class="beleg">
         <span class="sterne" aria-hidden="true">★★★★★</span>
-        <b>68 Bewertungen</b> auf <a href="https://www.provenexpert.com/de-de/schmez-tischler-gosau/" target="_blank" rel="noopener">ProvenExpert</a>
+        <b>4,94 von 5</b> · <b>89 Bewertungen</b> auf <a href="https://www.provenexpert.com/de-de/schmez-tischler-gosau/" target="_blank" rel="noopener">ProvenExpert</a>
       </p>
     </div>
 
@@ -933,30 +934,83 @@ body.lb-aktiv{ overflow:hidden; }
   <div class="inhalt">
     <p class="vorzeile">Was Kunden sagen</p>
     <div class="note">
-      <strong>68</strong>
+      <strong>4,94</strong>
       <span class="sterne" aria-hidden="true">★★★★★</span>
-      <span>Bewertungen auf ProvenExpert – <a href="https://www.provenexpert.com/de-de/schmez-tischler-gosau/" target="_blank" rel="noopener">alle lesen</a></span>
+      <span>89 Bewertungen auf ProvenExpert – <a href="https://www.provenexpert.com/de-de/schmez-tischler-gosau/" target="_blank" rel="noopener">alle lesen</a></span>
     </div>
     
     <div class="raster raster--3">
       <blockquote class="stimme">
-        <p>„TOP Beratung, tadellose Ausführung und Baustellenbegleitung bis zum
-        Übergabetermin. Allem in Allem ein sehr gutes Unternehmen wo man sich
-        super gut aufgehoben fühlt.“</p>
-        <footer>Uwe H. · 5 von 5</footer>
+        <p>„Ich kann die Firma Schmez nur weiterempfehlen von der Planung bis zu
+        Fertigstellung war alles perfekt was mir besonders gut gefallen hat ist
+        das Rundumservice man muss sich um keinen Elektriker oder Maler kümmern
+        das wird alles organisiert , ein großes Lob möchte ich auch den Monteuren
+        aussprechen die leisten eine tolle Arbeit Ich habe jetzt eine ganz
+        tolle Küche“</p>
+        <footer>Gabriele P. · Küche · 5 von 5</footer>
       </blockquote>
 
       <blockquote class="stimme">
-        <p>„Beantwortet alle Anfragen. Kümmert sich auch um kleine Wünsche.
-        Hat sehr freundliche und hilfsbereite Mitarbeiter. Ruft immer zurück.“</p>
-        <footer>E. Zeidler · 5 von 5</footer>
+        <p>„Eine riesige Entlastung war zudem, dass Andi die komplette
+        Koordination der anderen Gewerke übernommen hat – alles griff nahtlos
+        ineinander und wir hatten mit ihm einen einzigen und sehr verlässlichen
+        Ansprechpartner.“</p>
+        <footer>Gaby und Jörg, Obertraun · 5 von 5</footer>
       </blockquote>
 
       <blockquote class="stimme">
-        <p>„Kompetente Beratung und Umsetzung von Wünschen. Schnelle Hilfe wenn
-        man sie braucht. Kein aufdringlicher Verkauf.“</p>
-        <footer>Bernadette P. · 5 von 5</footer>
+        <p>„Die Planung und Umsetzung unserer neuen Küche war absolut genial.
+        Wir wurden mit unseren Wünschen gehört und professionell beraten um
+        diese auch umzusetzen zu können.“</p>
+        <footer>Kornelia S. · Küche · 5 von 5</footer>
       </blockquote>
+
+      <blockquote class="stimme">
+        <p>„Ich bin überaus zufrieden mit Schmez und seinem Team. Sie arbeiten
+        sehr genau, sind verlässlich, pünktlich und halten, was sie versprechen.
+        Ein Team, das man weiterempfehlen kann!“</p>
+        <footer>Petra, Bad Ischl · 5 von 5</footer>
+      </blockquote>
+    </div>
+
+    <!-- ProvenExpert PRO Seal (eingebettet, Schmez-Rot, inkl. Google-Sterne).
+         Code aus dem ProvenExpert-Konto: Reputations-Boost → PRO Seal.
+         Nur EINMAL pro Seite einbauen, sonst vergibt Google keine Sterne. -->
+    <div class="pe-siegel">
+      <noscript><a href="https://www.provenexpert.com/schmez-tischler-gosau/?utm_source=seals&amp;utm_campaign=embedded-proseal&amp;utm_medium=profile&amp;utm_content=99685905-068d-4ce1-95bf-2a1838e9f36b" target="_blank" title="Kundenbewertungen &amp; Erfahrungen zu SCHMEZ TISCHLER GOSAU" class="pe-pro-seal-more-infos">Alle Bewertungen auf ProvenExpert</a></noscript>
+      <script defer id="proSeal">
+        window.loadProSeal = function(){
+          window.provenExpert.proSeal({
+            widgetId: "99685905-068d-4ce1-95bf-2a1838e9f36b",
+            language: "de-DE",
+            usePageLanguage: false,
+            bannerColor: "#9B2321",
+            textColor: "#FFFFFF",
+            showBackPage: true,
+            showReviews: true,
+            hideDate: false,
+            hideName: false,
+            googleStars: true,
+            displayReviewerLastName: false,
+            embeddedSelector: "#proSealWidget"
+          });
+        };
+        (function () {
+          var isLoaded = false;
+          function loadScript() {
+            if (isLoaded || !document.querySelector("#proSealWidget")) { return; }
+            isLoaded = true;
+            var script = document.createElement("script");
+            script.src = "https://s.provenexpert.net/seals/proseal-v2.js";
+            script.async = true;
+            script.onload = loadProSeal;
+            document.head.appendChild(script);
+          }
+          if (document.readyState === "complete") { loadScript(); }
+          else { window.addEventListener("load", loadScript, { once: true }); }
+        })();
+      </script>
+      <div id="proSealWidget"></div>
     </div>
 
     <p class="auszeichnung"><strong>2023 ausgezeichnet als wertschätzender Arbeitgeber.</strong></p>
@@ -1257,8 +1311,9 @@ body.lb-aktiv{ overflow:hidden; }
 
       <details id="datenschutz">
         <summary>Datenschutz</summary>
-        <p><strong>Diese Seite setzt keine Cookies</strong> und lädt keine
-        externen Schriften, Karten oder Analysewerkzeuge.</p>
+        <p><strong>Diese Seite setzt selbst keine Cookies</strong> und lädt keine
+        externen Schriften, Karten oder Analysewerkzeuge. Einzige Ausnahme ist
+        das Bewertungssiegel von ProvenExpert (siehe unten).</p>
 
         <p><strong>Hosting:</strong> Diese Website wird bei GitHub Pages
         (GitHub Inc., USA) gespeichert und ausgeliefert. Beim Aufruf
@@ -1283,6 +1338,17 @@ body.lb-aktiv{ overflow:hidden; }
         uns auf WhatsApp, gelten dafür die Datenschutzbestimmungen von
         WhatsApp; wir verwenden deine Nachricht nur, um dir zu antworten.</p>
 
+        <p><strong>Bewertungssiegel ProvenExpert:</strong> Im Bereich
+        „Was Kunden sagen“ zeigen wir unser Bewertungssiegel von ProvenExpert
+        (Expert Systems AG, Quedlinburger Straße 1, 10589 Berlin, Deutschland).
+        Dafür lädt dein Browser ein Skript und die aktuellen Bewertungsdaten von
+        den Servern von ProvenExpert; dabei wird technisch bedingt deine
+        IP-Adresse an ProvenExpert übermittelt. Rechtsgrundlage ist unser
+        berechtigtes Interesse, echte Kundenbewertungen aktuell und überprüfbar
+        anzuzeigen (Art. 6 Abs. 1 lit. f DSGVO). Mehr dazu in der
+        Datenschutzerklärung von ProvenExpert:
+        provenexpert.com/de-de/datenschutzbestimmungen.</p>
+
         <p><strong>Was wir damit tun:</strong> Wir verwenden deine Angaben
         ausschließlich, um deine Anfrage zu beantworten und ein allfälliges
         Angebot zu erstellen. Wir geben sie nicht weiter und löschen sie,
@@ -1300,13 +1366,13 @@ body.lb-aktiv{ overflow:hidden; }
 
         <!-- Dieser Text beschreibt genau das, was die Seite technisch tut
              (Hosting GitHub Pages, Formular und Küchen-Check über FormSubmit,
-             Links zu WhatsApp/Facebook/Instagram/ProvenExpert).
+             Links zu WhatsApp/Facebook/Instagram, ProvenExpert-Siegel).
              Kommt ein Statistik-Werkzeug, eine Karte oder eine Schrift von
              außen dazu, muss der Text ergänzt werden. -->
       </details>
     </div>
     <p class="klein">
-      © <span id="jahr">2026</span> Schmez Tischlerei GmbH · 68 Bewertungen auf ProvenExpert (Stand November 2026).
+      © <span id="jahr">2026</span> Schmez Tischlerei GmbH · 89 Bewertungen auf ProvenExpert, Ø 4,94 von 5 (Stand Dezember 2026).
     </p>
   </div>
 </footer>
