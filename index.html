@@ -1466,11 +1466,14 @@ var EMPFAENGER = "office@schmez.at";
     };
     if (/@/.test(kontakt)) daten._replyto = kontakt;
 
-    fetch("https://formsubmit.co/ajax/" + EMPFAENGER, {
+    /* FormSubmit antwortet manchmal gar nicht. Nach 12 Sekunden bekommt der
+       Kunde deshalb die Knöpfe für WhatsApp und E-Mail. */
+    var zeitgrenze = new Promise(function (_, ab) { setTimeout(function () { ab(new Error("Zeit abgelaufen")); }, 12000); });
+    Promise.race([fetch("https://formsubmit.co/ajax/" + EMPFAENGER, {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify(daten)
-    })
+    }), zeitgrenze])
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (j) {
       if (j.success === false || j.success === "false") throw new Error("Fehler");
